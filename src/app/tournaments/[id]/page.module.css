@@ -1,0 +1,239 @@
+.page {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+/* Banner */
+.banner {
+  position: relative;
+  background: linear-gradient(180deg, #0f0d00 0%, var(--clr-bg) 100%);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 48px 0 40px;
+  overflow: hidden;
+}
+
+.bannerBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 5% 50%, rgba(255,215,0,0.06) 0%, transparent 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255,215,0,0.02) 0px,
+      rgba(255,215,0,0.02) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bannerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bannerTitle {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--clr-text-primary);
+  line-height: 1.2;
+}
+
+/* Stats row */
+.bannerStats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  align-self: flex-start;
+  flex-wrap: wrap;
+}
+
+.bannerStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 24px;
+}
+
+.bsDivider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--clr-border);
+}
+
+.bsValue {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  line-height: 1;
+}
+
+.bsLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-text-muted);
+}
+
+/* Progress */
+.slotProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 500px;
+}
+.slotProgressText {
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+}
+
+/* Main layout */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  align-items: start;
+}
+
+/* Left */
+.left {}
+.slotSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.slotTitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.slotHint {
+  font-size: 0.88rem;
+  color: var(--clr-text-secondary);
+}
+
+/* Right */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 100px;
+}
+
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoCardTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+
+/* Countdown dates */
+.dateRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--clr-border);
+}
+.dateLabel { font-size: 0.78rem; color: var(--clr-text-muted); }
+.dateValue { font-size: 0.82rem; color: var(--clr-text-primary); font-weight: 500; text-align: right; }
+
+/* Prize */
+.prizeList { display: flex; flex-direction: column; gap: 10px; }
+.prizeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+}
+.prizePlace { display: flex; align-items: center; gap: 8px; }
+.prizePlaceIcon { font-size: 1.1rem; }
+.prizePlaceLabel {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clr-text-secondary);
+  text-transform: capitalize;
+}
+.prizeAmount {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+}
+
+/* Rules */
+.rulesText {
+  font-size: 0.875rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.7;
+}
+
+/* CTA card */
+.ctaCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(255, 215, 0, 0.04);
+  border-color: rgba(255, 215, 0, 0.2);
+}
+.ctaText {
+  font-size: 0.88rem;
+  color: var(--clr-text-secondary);
+  text-align: center;
+}
+.ctaText strong { color: var(--clr-text-primary); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .right {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .right {
+    grid-template-columns: 1fr;
+  }
+  .bannerStats {
+    width: 100%;
+  }
+  .bannerStat {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 16px;
+  }
+}

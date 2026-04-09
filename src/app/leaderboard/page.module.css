@@ -1,0 +1,160 @@
+.page { padding-top: 80px; min-height: 100vh; }
+
+.header {
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 48px 0 36px;
+  margin-bottom: 48px;
+}
+.title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 6px; }
+.subtitle { font-size: 0.9rem; color: var(--clr-text-muted); }
+
+/* Podium */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.podiumCard {
+  background: var(--clr-card);
+  border: 1.5px solid;
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+  text-align: center;
+}
+
+.podiumRank { font-size: 2rem; }
+
+.podiumAvatar {
+  width: 56px;
+  height: 56px;
+  background: var(--clr-surface);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.podiumName {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+
+.podiumPoints {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: inherit;
+}
+.podiumPoints span { font-size: 0.7rem; opacity: 0.7; }
+
+.podiumStats {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+}
+
+/* Table */
+.table {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 80px;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 80px 80px 80px;
+  padding: 14px 20px;
+  background: var(--clr-card);
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 80px 80px 80px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--clr-border);
+  transition: background 0.15s ease;
+}
+.tableRow:last-child { border-bottom: none; }
+.tableRow:hover { background: var(--clr-card-hover); }
+
+.rankNum {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-text-secondary);
+}
+
+.playerCell { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+  flex-shrink: 0;
+}
+
+.playerName {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+}
+.playerUid { font-size: 0.72rem; color: var(--clr-text-muted); }
+
+.points {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-gold);
+}
+.wins { font-size: 0.9rem; color: var(--clr-green); font-weight: 600; }
+.kills { font-size: 0.9rem; color: var(--clr-text-secondary); }
+.played { font-size: 0.9rem; color: var(--clr-text-muted); }
+
+@media (max-width: 768px) {
+  .tableHeader, .tableRow {
+    grid-template-columns: 48px 1fr 80px 60px;
+  }
+  .tableHeader span:nth-child(5),
+  .tableHeader span:nth-child(6),
+  .tableRow .kills,
+  .tableRow .played {
+    display: none;
+  }
+}
